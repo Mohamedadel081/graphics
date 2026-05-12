@@ -1,0 +1,1287 @@
+DDA LINE 
+
+
+import matplotlib.pyplot as plt
+
+def dda(x1, y1, x2, y2):
+    dx = x2 - x1
+    dy = y2 - y1
+    steps = max(abs(dx), abs(dy))
+    
+    x_inc = dx / steps
+    y_inc = dy / steps
+    
+    x = x1
+    y = y1
+    
+    x_points = []
+    y_points = []
+    
+    for i in range(steps + 1):
+        x_points.append(round(x))
+        y_points.append(round(y))
+        x += x_inc
+        y += y_inc
+        
+    plt.plot(x_points, y_points, marker='o')
+    plt.title("dda algoritm")
+    plt.show()
+
+dda(2, 3, 20, 10)
+
+----------------------------------------------------------------------------------------------
+
+bresenham LINE
+
+import matplotlib.pyplot as plt
+
+def bresenham(x1, y1, x2, y2):
+
+    dx = abs(x2 - x1)
+    dy = abs(y2 - y1)
+
+    sx = 1 if x2 > x1 else -1
+    sy = 1 if y2 > y1 else -1
+
+    x = x1
+    y = y1
+
+    x_points = []
+    y_points = []
+
+    if dx >= dy:
+
+        p = 2*dy - dx
+
+        for i in range(dx + 1):
+
+            x_points.append(x)
+            y_points.append(y)
+
+            x += sx
+
+            if p < 0:
+                p = p + 2*dy
+            else:
+                y += sy
+                p = p + 2*dy - 2*dx
+
+    else:
+
+        p = 2*dx - dy
+
+        for i in range(dy + 1):
+
+            x_points.append(x)
+            y_points.append(y)
+
+            y += sy
+
+            if p < 0:
+                p = p + 2*dx
+            else:
+                x += sx
+                p = p + 2*dx - 2*dy
+
+    plt.plot(x_points, y_points, marker='o')
+    plt.title("Bresenham Line Algorithm")
+    plt.grid(True)
+    plt.show()
+
+bresenham(2, 3, 20, 10)
+
+-------------------------------------------------------------------------------------------
+
+MID POINT LINE 
+
+import matplotlib.pyplot as plt
+
+def midpoint_line(x1, y1, x2, y2):
+
+    dx = x2 - x1
+    dy = y2 - y1
+
+    D = 2 * dy - dx
+
+    x = x1
+    y = y1
+
+    x_points = []
+    y_points = []
+
+    while x <= x2:
+
+        x_points.append(x)
+        y_points.append(y)
+
+        x += 1  # x always moves
+
+        if D < 0:
+            D = D + 2 * dy
+        else:
+            y += 1
+            D = D + 2 * dy - 2 * dx
+
+    plt.plot(x_points, y_points, marker='o')
+    plt.title("Midpoint Line Algorithm")
+    plt.grid(True)
+    plt.show() 
+
+midpoint_line(2, 3, 20, 10)
+
+
+-------------------------------------------------------------------------------------------
+
+MID OPINT CIRCLE
+
+
+import matplotlib.pyplot as plt
+def midpoint_circle (xc,yc,r):
+    x=0
+    y=r
+    p=1-r
+    x_points=[]
+    y_points=[]
+    while x<=y:
+        x_points +=[xc+x,xc-x,xc+x,xc-x,
+                    xc+y,xc-y,xc+y,xc-y]
+        y_points +=[yc+y,yc+y,yc-y,yc-y,
+                    yc+x,yc+x,yc-x,yc-x]
+        x+=1
+        if p<0:
+            p=p+2*x+1
+        else:
+            y-=1
+            p=p+2*(x-y)+1
+    plt.scatter(x_points,y_points)
+    plt.axis("equal")
+    plt.text(xc, yc, "MOHAMED ADEL", fontsize=15,
+             ha='center', va='center', color='red')
+    plt.title("mid point")
+    plt.show()
+midpoint_circle(0,0,10)
+
+
+
+--------------------------------------------------------------------------------------------
+
+BRESENHAM CIRCLE
+
+
+import matplotlib.pyplot as plt
+
+def bresenham_circle(xc, yc, r):
+    x = 0
+    y = r
+    # قيمة القرار الابتدائية في خوارزمية بريسنهام
+    d = 3 - 2 * r 
+    
+    x_points = []
+    y_points = []
+    
+    while x <= y:
+        # إضافة النقاط في الثمانية أجزاء (Octants) للدائرة
+        x_points += [xc + x, xc - x, xc + x, xc - x, 
+                     xc + y, xc - y, xc + y, xc - y]
+        y_points += [yc + y, yc + y, yc - y, yc - y, 
+                     yc + x, yc + x, yc - x, yc - x]
+        
+        x += 1
+        
+        if d < 0:
+            d = d + 4 * x + 6
+        else:
+            y -= 1
+            d = d + 4 * (x - y) + 10
+
+    # رسم النقاط
+    plt.scatter(x_points, y_points)
+    # لضمان ظهور الدائرة بشكل دائري وليس بيضاوي
+    plt.axis("equal") 
+    plt.title("Bresenham Circle Algorithm")
+    plt.grid(True)
+    plt.show()
+
+# استدعاء الدالة لتجربتها (المركز 0,0 ونصف القطر 10)
+bresenham_circle(0, 0, 10)
+
+
+-------------------------------------------------------------------------------------------
+
+
+نافذه سوداء 
+
+import glfw
+from OpenGL.GL import *
+if not glfw.init():
+    raise Exception("GLFW is not initialized!")
+window = glfw.create_window(800, 600, "GLFW Window", None, None)
+if not window:
+    glfw.terminate()
+    raise Exception("Failed to create window!")
+glfw.set_window_pos(window, 500, 100)
+glfw.make_context_current(window)
+while not glfw.window_should_close(window):
+    glClear(GL_COLOR_BUFFER_BIT)
+    glfw.swap_buffers(window)
+    glfw.poll_events()
+glfw.terminate()
+
+
+------------------------------------------------------------------------------------------
+
+نافذه سوداء GLUT 
+
+
+from OpenGL.GL import *
+from OpenGL.GLUT import *
+from OpenGL.GLU import *
+
+def display():
+    pass
+
+glutInit()
+glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB)
+glutInitWindowSize(500,500)
+glutInitWindowPosition(100,100)
+glutCreateWindow(b"MY GLUT Utility")
+glutDisplayFunc(display)
+
+glutMainLoop()
+
+
+--------------------------------------------------------------------------------------------
+
+رسم نقطتين 
+
+from OpenGL.GL import *
+from OpenGL.GLUT import *
+from OpenGL.GLU import *
+
+def MyInit():
+    glClearColor(1, 1, 1, 1)
+    glColor3f(0.1, 0.1, 0.0)
+    glPointSize(10.0)
+    gluOrtho2D(0, 500, 0, 500)
+
+def display():
+    glClear(GL_COLOR_BUFFER_BIT)
+    glBegin(GL_POINTS)
+    glVertex2f(100, 120)
+    glVertex2f(50, 100)
+    glEnd()
+    glFlush()
+
+glutInit()
+glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB)
+glutInitWindowSize(500, 500)
+glutInitWindowPosition(100, 100)
+glutCreateWindow(b"Drawing Point")
+MyInit()
+glutDisplayFunc(display)
+glutMainLoop()
+
+
+-----------------------------------------------------------------------------------------
+
+
+رسم مثلث 
+
+from OpenGL.GL import *
+from OpenGL.GLUT import *
+from OpenGL.GLU import *
+
+def MyInit():
+    glClearColor(0.0, 0.0, 1.0, 0.0)
+    glColor3f(1.0, 0.0, 0.0)
+    glPointSize(10.0)
+    glLoadIdentity()
+    gluOrtho2D(0, 500, 0, 500)
+
+def display():
+    glClear(GL_COLOR_BUFFER_BIT)
+    glBegin(GL_TRIANGLES)
+    glVertex2f(100, 100)
+    glVertex2f(300, 100)
+    glVertex2f(150, 300)
+    glEnd()
+    glFlush()
+
+glutInit()
+glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB)
+glutInitWindowSize(500, 500)
+glutInitWindowPosition(100, 100)
+glutCreateWindow(b"Drawing Triangle")
+MyInit()
+glutDisplayFunc(display)
+glutMainLoop()
+
+
+
+---------------------------------------------------------------------------------------
+
+رسم مربع 
+
+from OpenGL.GL import *
+from OpenGL.GLUT import *
+from OpenGL.GLU import *
+
+def MyInit():
+    # 2. Set the background color to black (Red=0, Green=0, Blue=0)
+    glClearColor(0.0, 0.0, 0.0, 1.0)
+    
+    # 3. Define the 2D coordinate system
+    glLoadIdentity()
+    gluOrtho2D(0, 500, 0, 500)
+
+def display():
+    # Clear the window
+    glClear(GL_COLOR_BUFFER_BIT)
+    
+    # 5. Set the square's color to yellow (Red=1, Green=1, Blue=0)
+    glColor3f(1.0, 1.0, 0.0)
+    
+    # 4. Draw a square using GL_QUADS
+    glBegin(GL_QUADS)
+    
+    # 6. Use the following vertices for the square
+    glVertex2f(150, 150)
+    glVertex2f(350, 150)
+    glVertex2f(350, 350)
+    glVertex2f(150, 350)
+    
+    glEnd()
+    glFlush()
+
+# 1. Create a window with a size of 500 x 500 pixels
+glutInit()
+glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB)
+glutInitWindowSize(500, 500)
+glutInitWindowPosition(100, 100) # موضع النافذة على شاشة الكمبيوتر
+glutCreateWindow(b"Colored Square")
+
+MyInit()
+glutDisplayFunc(display)
+glutMainLoop()
+
+---------------------------------------------------------------------------------------
+
+
+رسم مكعب ثلاثي الابعاد 
+
+# To draw Cube
+from OpenGL.GL import *
+from OpenGL.GLUT import *
+from OpenGL.GLU import *
+
+def init():
+    glClearColor(0.0, 0.0, 0.0, 1.0)
+    glColor3f(1.0, 1.0, 0.0)
+    # Projection Setup
+    glMatrixMode(GL_PROJECTION)
+    gluPerspective(45, 500/500, 0.1, 50.0)  # (angle, aspect, near, far)
+    glMatrixMode(GL_MODELVIEW)
+
+def draw():
+    # delete screen and buffer
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+    glLoadIdentity()
+    # Camera positioning
+    gluLookAt(0, 0, 5,   # Camera position
+              0, 0, 0,   # Look at point
+              0, 1, 0)   # Up vector
+    # Rotate the shape to see it 3D
+    glRotatef(30, 1, 1, 0)
+    # draw cube
+    glutWireCube(1)
+    # update the buffer
+    glutSwapBuffers()
+
+# Main
+glutInit()
+glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH)
+glutInitWindowSize(500, 500)
+glutCreateWindow(b"3D Cube using GLUT")
+init()
+glutDisplayFunc(draw)
+glutMainLoop()
+
+
+----------------------------------------------------------------------------------------
+
+رسم قرطاس 
+
+# To draw Cone
+from OpenGL.GL import *
+from OpenGL.GLUT import *
+from OpenGL.GLU import *
+
+def init():
+    glClearColor(1.0, 1.0, 1.0, 0.0)
+    glColor3f(1.0, 0.0, 1.0)
+    # Projection Setup
+    glMatrixMode(GL_PROJECTION)
+    gluPerspective(45, 500/500, 0.1, 50.0)  # (Viewing angle, aspect ratio, near, far)
+    glMatrixMode(GL_MODELVIEW)
+
+def draw():
+    # delete screen and buffer
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+    glLoadIdentity()
+    # Camera positioning
+    gluLookAt(0, 0, 5,   # Camera position
+              0, 0, 0,   # Look at point
+              0, 1, 0)   # Up vector
+    # Rotate the shape to see it 3D
+    glRotatef(30, 1, 1, 0)
+    # draw cone
+    glutWireCone(1, 2, 50, 50)
+    # update the buffer
+    glutSwapBuffers()
+
+# Main
+glutInit()
+glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH)
+glutInitWindowSize(500, 500)
+glutCreateWindow(b"3D Cone using GLUT")
+init()
+glutDisplayFunc(draw)
+glutMainLoop()
+
+
+----------------------------------------------------------------------------------------------
+
+حلقه مفرغه 
+
+from OpenGL.GL import *
+from OpenGL.GLUT import *
+from OpenGL.GLU import *
+
+def init():
+    # خلفية بيضاء
+    glClearColor(1.0, 1.0, 1.0, 1.0)
+    # لون الرسم أحمر
+    glColor3f(1.0, 0.0, 0.0)
+    
+    # Projection Setup
+    glMatrixMode(GL_PROJECTION)
+    gluPerspective(45, 500/500, 0.1, 50.0)  
+    glMatrixMode(GL_MODELVIEW)
+
+def draw():
+    # delete screen and buffer
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+    glLoadIdentity()
+    
+    # Camera positioning
+    gluLookAt(0, 0, 6,   # بعدت الكاميرا شوية عشان الشكل يبان كامل
+              0, 0, 0,   
+              0, 1, 0)   
+              
+    # Rotate the shape to see it 3D
+    glRotatef(45, 1, 1, 0) 
+    
+    # رسم الحلقة المفرغة (Torus)
+    glutWireTorus(0.5, 1.5, 50, 50)
+    
+    # update the buffer
+    glutSwapBuffers()
+
+# Main
+glutInit()
+glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH)
+glutInitWindowSize(500, 500)
+glutCreateWindow(b"3D Red Torus using GLUT")
+init()
+glutDisplayFunc(draw)
+glutMainLoop()
+
+
+
+-------------------------------------------------------------------------------------
+
+
+ابريق شاي 
+
+from OpenGL.GL import *
+from OpenGL.GLUT import *
+from OpenGL.GLU import *
+
+def init():
+    # خلفية بيضاء
+    glClearColor(1.0, 1.0, 1.0, 1.0)
+    # لون الرسم أزرق
+    glColor3f(0.0, 0.0, 1.0)
+    
+    # Projection Setup
+    glMatrixMode(GL_PROJECTION)
+    gluPerspective(45, 500/500, 0.1, 50.0)  
+    glMatrixMode(GL_MODELVIEW)
+
+def draw():
+    # delete screen and buffer
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+    glLoadIdentity()
+    
+    # Camera positioning
+    gluLookAt(0, 0, 5,   
+              0, 0, 0,   
+              0, 1, 0)   
+              
+    # تدوير بسيط جداً عشان يظهر بنفس الزاوية اللي في صورتك
+    glRotatef(15, 1, 0, 0) 
+    
+    # رسم إبريق الشاي المُصمت (Teapot)
+    glutSolidTeapot(1.5)
+    
+    # update the buffer
+    glutSwapBuffers()
+
+# Main
+glutInit()
+glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH)
+glutInitWindowSize(500, 500)
+glutCreateWindow(b"3D Blue Teapot using GLUT")
+init()
+glutDisplayFunc(draw)
+glutMainLoop()
+
+
+------------------------------------------------------------------------------------------
+
+كوكب 
+
+
+from OpenGL.GL import *
+from OpenGL.GLU import *
+from OpenGL.GLUT import *
+
+def init():
+    glMatrixMode(GL_PROJECTION)
+    glLoadIdentity()
+    gluPerspective(45, 800/600 , 1, 100)
+    glMatrixMode(GL_MODELVIEW)
+
+def display():
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+    glLoadIdentity()
+    gluLookAt(0, 0, 5,
+              0, 0, 0,
+              0, 1, 0)
+
+    glEnable(GL_LIGHTING)
+    glEnable(GL_LIGHT0)
+    glLightfv(GL_LIGHT0, GL_POSITION, [1, 1, 1, 0])
+    glutSolidSphere(1, 50, 50)
+    glutSwapBuffers()
+
+glutInit()
+glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH)
+glutInitWindowSize(800, 600)
+glutCreateWindow(b"3D Sphere in PyOpenGL")
+
+glEnable(GL_DEPTH_TEST)
+glClearColor(0.1, 0.1, 0.1, 1)
+init()
+glutDisplayFunc(display)
+glutMainLoop()
+
+
+----------------------------------------------------------------------------------------
+
+كواكب 
+
+from OpenGL.GL import *
+from OpenGL.GLU import *
+from OpenGL.GLUT import *
+
+# Rotation Angle
+angle = 0.0
+earth_angle = 0.0
+sun_angle = 0.0
+
+def init():
+    glMatrixMode(GL_PROJECTION)
+    glLoadIdentity()
+    gluPerspective(45, 800 / 600, 1, 100)
+    glMatrixMode(GL_MODELVIEW)
+
+    glEnable(GL_LIGHTING)
+    glEnable(GL_LIGHT0)
+    # إعدادات الإضاءة
+    glLightfv(GL_LIGHT0, GL_POSITION, [1.0, 1.0, 1.0, 0.0])
+    glLightfv(GL_LIGHT0, GL_DIFFUSE, [1.0, 1.0, 1.0, 1.0])
+    
+    # تفعيل اختبار العمق عشان الأشكال الـ 3D تظهر بشكل صحيح
+    glEnable(GL_DEPTH_TEST)
+    # تفعيل الألوان مع الإضاءة
+    glEnable(GL_COLOR_MATERIAL)
+    glClearColor(0.0, 0.0, 0.0, 1.0) # خلفية سوداء
+
+def draw_sphere(radius, slices, stacks):
+    glutSolidSphere(radius, slices, stacks)
+
+# الدالة الناقصة للعرض
+def display():
+    global earth_angle
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+    glLoadIdentity()
+    
+    # مكان الكاميرا
+    gluLookAt(0, 5, 15,  
+              0, 0, 0,   
+              0, 1, 0)   
+
+    # رسم الشمس (في المركز)
+    glColor3f(1.0, 1.0, 0.0) # لون أصفر
+    draw_sphere(2.0, 50, 50)
+
+    # رسم الأرض (بتلف حوالين الشمس)
+    glPushMatrix() # حفظ مكان المركز
+    glRotatef(earth_angle, 0, 1, 0) # الدوران حول المحور الصادي
+    glTranslatef(6.0, 0.0, 0.0) # إبعاد الأرض عن الشمس
+    glColor3f(0.0, 0.5, 1.0) # لون أزرق
+    draw_sphere(0.8, 40, 40)
+    glPopMatrix() # الرجوع للمركز الأساسي
+
+    glutSwapBuffers()
+
+# دالة لتحريك الزوايا باستمرار (عشان الأنيميشن)
+def update(value):
+    global earth_angle
+    earth_angle += 1.0 # سرعة دوران الأرض
+    if earth_angle > 360:
+        earth_angle -= 360
+    
+    glutPostRedisplay() # إعادة رسم الشاشة
+    glutTimerFunc(16, update, 0) # استدعاء الدالة كل 16 ملي ثانية (حوالي 60 فريم)
+
+# الجزء الرئيسي الناقص للتشغيل (Main)
+glutInit()
+glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH)
+glutInitWindowSize(800, 600)
+glutCreateWindow(b"Sun and Earth Rotation")
+
+init()
+glutDisplayFunc(display)
+glutTimerFunc(0, update, 0) # بدء الأنيميشن
+glutMainLoop()
+
+
+----------------------------------------------------------------------------------------------
+
+
+مجموعه شمسيه 
+
+from OpenGL.GL import *
+from OpenGL.GLU import *
+from OpenGL.GLUT import *
+
+# Rotation Angle
+angle = 0.0
+earth_angle = 0.0
+sun_angle = 0.0
+
+def init():
+    glMatrixMode(GL_PROJECTION)
+    glLoadIdentity()
+    gluPerspective(45, 800 / 600, 1, 100)
+    glMatrixMode(GL_MODELVIEW)
+
+    glEnable(GL_LIGHTING)
+    glEnable(GL_LIGHT0)
+    glLightfv(GL_LIGHT0, GL_POSITION, [1.0, 1.0, 1.0, 0.0])
+    glLightfv(GL_LIGHT0, GL_DIFFUSE, [1.0, 1.0, 1.0, 1.0])
+
+def draw_sphere(radius, slices, stacks):
+    glutSolidSphere(radius, slices, stacks)
+
+def display():
+    global sun_angle, earth_angle, angle
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+    glLoadIdentity()
+
+    # Camera
+    gluLookAt(0, 0, 20,
+              0, 0, 0,
+              0, 1, 0)
+
+    # Rotate the sun around itself
+    glPushMatrix()
+    glRotatef(sun_angle, 0.0, 1.0, 0.0)
+
+    # Drawing the sun
+    glColor3f(1.0, 1.0, 0.0)
+    draw_sphere(2, 50, 50)
+    glPopMatrix()
+
+    # Rotate the earth around the sun
+    glPushMatrix()
+    glRotatef(earth_angle, 0.0, 1.0, 0.0)
+    glTranslatef(6.0, 0.0, 0.0)  # Earth is 6 units from the Sun
+
+    # Draw the earth
+    glColor3f(0.0, 0.0, 1.0)
+    draw_sphere(1, 50, 50)
+
+    # Rotate the moon around the Earth
+    glPushMatrix()
+    glRotatef(angle, 0.0, 1.0, 0.0)
+    glTranslatef(2.0, 0.0, 0.0)  # The moon is 2 units from Earth
+
+    # Draw the Moon
+    glColor3f(0.5, 0.5, 0.5)
+    draw_sphere(0.5, 50, 50)
+    glPopMatrix()
+
+    glPopMatrix()
+
+    glutSwapBuffers()
+
+def update(value):
+    global angle, earth_angle, sun_angle
+
+    # Update the angles to make the planets rotate on their own axes and orbit around the Sun
+    angle += 2.0         # The moon rotates around itself
+    earth_angle += 1.0   # Earth's rotation around the sun
+    sun_angle += 0.1     # The rotation of the sun around itself
+
+    if angle > 360:
+        angle -= 360
+    if earth_angle > 360:
+        earth_angle -= 360
+    if sun_angle > 360:
+        sun_angle -= 360
+
+    glutPostRedisplay()      #Redrawing the Screen
+    glutTimerFunc(16, update, 0)
+
+glutInit()
+glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH)
+glutInitWindowSize(800, 600)
+glutCreateWindow(b"Solar System with Lighting")
+
+glEnable(GL_DEPTH_TEST)
+glClearColor(0.1, 0.1, 0.1, 1.0)
+init()
+
+glutDisplayFunc(display)
+glutTimerFunc(25, update, 0) # Start the update after 25 ms
+glutMainLoop()
+
+
+-------------------------------------------------------------------------------------------
+
+نافذه لونها بيتغير على حسب الكيبورد 
+
+from OpenGL.GL import *
+from OpenGL.GLUT import *
+from OpenGL.GLU import *
+import sys # Added since sys.argv is used in glutInit
+
+bg_color = [0.0, 0.0, 0.0]
+def keyboard(key, x, y):
+    global bg_color
+    print("Pressed:", key)  # 👈 مهم للتأكيد
+    if key == b'r' or key == b'R':
+        bg_color = [1.0, 0.0, 0.0]
+    elif key == b'g' or key == b'G':
+        bg_color = [0.0, 1.0, 0.0]
+    elif key == b'b' or key == b'B':
+        bg_color = [0.0, 0.0, 1.0]
+    glutPostRedisplay()
+def display():
+    glClearColor(bg_color[0], bg_color[1], bg_color[2], 1.0)
+    glClear(GL_COLOR_BUFFER_BIT)
+    glutSwapBuffers()
+def main():
+    glutInit(sys.argv)
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB)
+    glutInitWindowSize(600, 400)
+    glutCreateWindow(b"Color Test")
+    glutDisplayFunc(display)
+    glutKeyboardFunc(keyboard)
+    glutMainLoop()
+main()
+
+--------------------------------------------------------------------------------------
+
+رسم نقط بالماوس
+
+from OpenGL.GL import *
+from OpenGL.GLUT import *
+from OpenGL.GLU import *
+
+# list to store points
+points = []
+
+# mouse function
+def mouse(button, state, x, y):
+    if state == GLUT_DOWN:
+        if button == GLUT_LEFT_BUTTON:
+            # convert y to OpenGL coordinates
+            points.append((x, 480 - y))
+        elif button == GLUT_RIGHT_BUTTON:
+            points.clear()
+        glutPostRedisplay()
+
+# display function
+def display():
+    glClear(GL_COLOR_BUFFER_BIT)
+    glColor3f(1.0, 0.0, 0.0)  # red color
+    glPointSize(5)
+    glBegin(GL_POINTS)
+    for x, y in points:
+        glVertex2f(x, y)
+    glEnd()
+    glFlush()
+
+# reshape function
+def reshape(w, h):
+    glViewport(0, 0, w, h)
+    glMatrixMode(GL_PROJECTION)
+    glLoadIdentity()
+    gluOrtho2D(0, w, 0, h)
+
+# main function
+def main():
+    glutInit()
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB)
+    glutInitWindowSize(640, 480)
+    glutCreateWindow(b"Mouse Draw Points")
+    glClearColor(0.0, 0.0, 0.0, 1.0)  # black background
+    glutDisplayFunc(display)
+    glutMouseFunc(mouse)
+    glutReshapeFunc(reshape)
+    glutMainLoop()
+
+# run program
+main()
+
+-----------------------------------------------------------------------------------------------
+
+تحريك شكل هندسي 
+
+
+
+from OpenGL.GL import *
+from OpenGL.GLUT import *
+from OpenGL.GLU import *
+
+# position of the square
+pos_x, pos_y = 0.0, 0.0
+
+# keyboard function
+def keyboard(key, x, y):
+    global pos_x, pos_y
+    step = 0.1
+    if key == b'w':
+        pos_y += step  # up
+    elif key == b's':
+        pos_y -= step  # down
+    elif key == b'a':
+        pos_x -= step  # left
+    elif key == b'd':
+        pos_x += step  # right
+    glutPostRedisplay()
+
+# display function
+def display():
+    glClear(GL_COLOR_BUFFER_BIT)
+    glLoadIdentity()
+    # move the square
+    glTranslatef(pos_x, pos_y, 0)
+    glColor3f(0.0, 1.0, 0.0)  # green
+    
+    # draw square
+    glBegin(GL_QUADS)
+    glVertex2f(-0.1, -0.1)
+    glVertex2f( 0.1, -0.1)
+    glVertex2f( 0.1,  0.1)
+    glVertex2f(-0.1,  0.1)
+    glEnd()
+    glFlush()
+
+# init function
+def init():
+    glClearColor(0.0, 0.0, 0.0, 1.0)  # black background
+    glMatrixMode(GL_PROJECTION)
+    glLoadIdentity()
+    gluOrtho2D(-1, 1, -1, 1)
+
+# main
+def main():
+    glutInit()
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB)
+    glutInitWindowSize(600, 600)
+    glutCreateWindow(b"Move Square with Keyboard")
+    init()
+    glutDisplayFunc(display)
+    glutKeyboardFunc(keyboard)
+    glutMainLoop()
+
+# run
+main()
+
+---------------------------------------------------------------------------------------------------------------
+
+
+تغير مكان نقطه بالماوس 
+
+from OpenGL.GL import *
+from OpenGL.GLUT import *
+from OpenGL.GLU import *
+
+dragging = False
+x, y = 300, 300
+
+def mouse(button, state, mx, my):
+    global dragging
+    if button == GLUT_LEFT_BUTTON:
+        dragging = (state == GLUT_DOWN)
+
+def motion(mx, my):
+    global x, y
+    if dragging:
+        x = mx
+        y = 480 - my
+        glutPostRedisplay()
+
+def display():
+    glClear(GL_COLOR_BUFFER_BIT)
+    glColor3f(0.0, 1.0, 1.0)
+    glPointSize(15)
+    glBegin(GL_POINTS)
+    glVertex2f(x, y)
+    glEnd()
+    glFlush()
+
+def reshape(w, h):
+    glViewport(0, 0, w, h)
+    glMatrixMode(GL_PROJECTION)
+    glLoadIdentity()
+    gluOrtho2D(0, w, 0, h)
+
+glutInit()
+glutInitWindowSize(640, 480)
+glutCreateWindow(b"Drag a Dot")
+glutDisplayFunc(display)
+glutMouseFunc(mouse)
+glutMotionFunc(motion)
+glutReshapeFunc(reshape)
+glutMainLoop()
+
+
+
+-----------------------------------------------------------------------------
+
+تكبير وتصغير الشكل باستخدام الكيبورد 
+
+
+from OpenGL.GL import *
+from OpenGL.GLUT import *
+
+# Global variable to control the square size
+size = 0.2
+
+def keyboard(key, x, y):
+    global size
+    if key == b'+':
+        size += 0.05
+    elif key == b'-':
+        # Prevents the size from becoming 0 or negative
+        size = max(0.05, size - 0.05)
+    # Tells GLUT to redraw the window with the new size
+    glutPostRedisplay()
+
+def display():
+    glClear(GL_COLOR_BUFFER_BIT)
+    glColor3f(0.0, 1.0, 0.0) # Sets color to green
+    glBegin(GL_QUADS)
+    glVertex2f(-size, -size)
+    glVertex2f( size, -size)
+    glVertex2f( size,  size)
+    glVertex2f(-size,  size)
+    glEnd()
+    glFlush()
+
+# GLUT Initialization
+glutInit()
+glutCreateWindow(b"Resize Square")
+glutDisplayFunc(display)
+glutKeyboardFunc(keyboard)
+glutMainLoop()
+
+--------------------------------------------------------------------------------------------
+
+خط مستقيم بضغطتين 
+
+
+from OpenGL.GL import *
+from OpenGL.GLUT import *
+from OpenGL.GLU import *
+
+# قائمة لتخزين النقاط التي يتم الضغط عليها
+points = []
+
+def mouse(button, state, x, y):
+    global points
+    # عند الضغط (كليك شمال) فقط
+    if state == GLUT_DOWN and button == GLUT_LEFT_BUTTON:
+        # تحويل الإحداثيات لتناسب OpenGL
+        points.append((x, 480 - y))
+        
+        # إذا أصبح لدينا أكثر من نقطتين، يمكننا مسح القديم والبدء من جديد 
+        # أو ترك النقاط ترسم خطوطًا متتالية. هنا سنرسم خط بين كل نقطتين.
+        if len(points) > 2:
+            points = [(x, 480 - y)] # ابدأ خط جديد من مكان الضغطة الأخيرة
+            
+        glutPostRedisplay()
+
+def display():
+    glClear(GL_COLOR_BUFFER_BIT)
+    glColor3f(1.0, 1.0, 1.0)  # لون الخط أبيض
+    glLineWidth(2)            # سمك الخط
+
+    # نبدأ الرسم فقط إذا كان لدينا نقطتان على الأقل
+    if len(points) >= 2:
+        glBegin(GL_LINES)
+        for p in points:
+            glVertex2f(p[0], p[1])
+        glEnd()
+    
+    glFlush()
+
+def reshape(w, h):
+    glViewport(0, 0, w, h)
+    glMatrixMode(GL_PROJECTION)
+    glLoadIdentity()
+    gluOrtho2D(0, w, 0, h)
+
+def main():
+    glutInit()
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB)
+    glutInitWindowSize(640, 480)
+    glutCreateWindow(b"Draw Line Between Two Clicks")
+    glClearColor(0.0, 0.0, 0.0, 1.0) # خلفية سوداء
+    
+    glutDisplayFunc(display)
+    glutMouseFunc(mouse)
+    glutReshapeFunc(reshape)
+    glutMainLoop()
+
+main()
+
+
+
+------------------------------------------------------------------------------------------------------------------------------
+
+
+بيت وشجره وشمس 
+
+
+
+from OpenGL.GL import *
+from OpenGL.GLUT import *
+from OpenGL.GLU import *
+import math
+
+def draw_circle(x, y, radius, r, g, b):
+    glColor3f(r, g, b)
+    glBegin(GL_POLYGON)
+    for i in range(360):
+        theta = i * math.pi / 180
+        glVertex2f(x + radius * math.cos(theta), y + radius * math.sin(theta))
+    glEnd()
+
+def display():
+    glClear(GL_COLOR_BUFFER_BIT)
+    glLoadIdentity()
+
+    # --- 1. رسم الأرض (النجيلة الخضراء) ---
+    glColor3f(0.1, 0.7, 0.1) # أخضر غامق شوية
+    glBegin(GL_QUADS)
+    glVertex2f(-1.0, -1.0) # أقصى اليسار تحت
+    glVertex2f(1.0, -1.0)  # أقصى اليمين تحت
+    glVertex2f(1.0, -0.4)  # الارتفاع لحد بداية البيت والشجر
+    glVertex2f(-1.0, -0.4)
+    glEnd()
+
+    # --- 2. رسم الشمس ---
+    draw_circle(0.7, 0.7, 0.15, 1.0, 1.0, 0.0)
+
+    # --- 3. رسم البيت ---
+    # جسم البيت (مربع أزرق)
+    glColor3f(0.0, 0.5, 0.8)
+    glBegin(GL_QUADS)
+    glVertex2f(-0.7, -0.7)
+    glVertex2f(-0.2, -0.7)
+    glVertex2f(-0.2, -0.2)
+    glVertex2f(-0.7, -0.2)
+    glEnd()
+
+    # السقف (مثلث أحمر)
+    glColor3f(1.0, 0.0, 0.0)
+    glBegin(GL_TRIANGLES)
+    glVertex2f(-0.75, -0.2)
+    glVertex2f(-0.15, -0.2)
+    glVertex2f(-0.45, 0.1)
+    glEnd()
+
+    # --- 4. إضافة الشبابيك (مربعات لبني فاتح) ---
+    glColor3f(0.8, 0.9, 1.0) # لون زجاج فاتح
+    # شباك 1
+    glBegin(GL_QUADS)
+    glVertex2f(-0.63, -0.4)
+    glVertex2f(-0.53, -0.4)
+    glVertex2f(-0.53, -0.3)
+    glVertex2f(-0.63, -0.3)
+    glEnd()
+    # شباك 2
+    glBegin(GL_QUADS)
+    glVertex2f(-0.37, -0.4)
+    glVertex2f(-0.27, -0.4)
+    glVertex2f(-0.27, -0.3)
+    glVertex2f(-0.37, -0.3)
+    glEnd()
+
+    # --- 5. رسم الشجرة ---
+    # الجذع (بني)
+    glColor3f(0.4, 0.2, 0.0)
+    glBegin(GL_QUADS)
+    glVertex2f(0.35, -0.7)
+    glVertex2f(0.45, -0.7)
+    glVertex2f(0.45, -0.3)
+    glVertex2f(0.35, -0.3)
+    glEnd()
+
+    # أوراق الشجر (أخضر)
+    draw_circle(0.4, -0.2, 0.2, 0.0, 0.6, 0.0)
+
+    glFlush()
+
+def init():
+    glClearColor(0.6, 0.8, 1.0, 1.0) # خلفية السماء
+    glMatrixMode(GL_PROJECTION)
+    glLoadIdentity()
+    gluOrtho2D(-1, 1, -1, 1)
+
+glutInit()
+glutInitWindowSize(700, 700)
+glutCreateWindow(b"House with Windows and Grass")
+init()
+glutDisplayFunc(display)
+glutMainLoop()
+
+
+----------------------------------------------------------------------------------------------------------
+
+
+قطار 
+
+from OpenGL.GL import *
+from OpenGL.GLUT import *
+from OpenGL.GLU import *
+import math
+
+# دالة مساعدة لرسم الدوائر (للعجلات)
+def draw_circle(x, y, radius, r, g, b):
+    glColor3f(r, g, b)
+    glBegin(GL_POLYGON)
+    for i in range(360):
+        theta = i * math.pi / 180
+        glVertex2f(x + radius * math.cos(theta), y + radius * math.sin(theta))
+    glEnd()
+
+def display():
+    glClear(GL_COLOR_BUFFER_BIT)
+    glLoadIdentity()
+
+    # --- 1. رسم القضبان الحديدية (Lines) ---
+    glColor3f(0.3, 0.3, 0.3) # لون رمادي غامق
+    glLineWidth(4)
+    glBegin(GL_LINES)
+    # القضيب العلوي
+    glVertex2f(-1.0, -0.6)
+    glVertex2f(1.0, -0.6)
+    # القضيب السفلي
+    glVertex2f(-1.0, -0.7)
+    glVertex2f(1.0, -0.7)
+    # العوارض الخشبية (الخطوط العرضية)
+    for x in range(-10, 11):
+        glVertex2f(x/10.0, -0.6)
+        glVertex2f(x/10.0, -0.7)
+    glEnd()
+
+    # --- 2. رسم جسم القطار (عربتين) ---
+    # العربة الأولى (المحرك)
+    glColor3f(0.8, 0.1, 0.1) # لون أحمر
+    glBegin(GL_QUADS)
+    glVertex2f(-0.8, -0.55)
+    glVertex2f(-0.2, -0.55)
+    glVertex2f(-0.2, -0.1)
+    glVertex2f(-0.8, -0.1)
+    glEnd()
+
+    # كابينة السائق (جزء مرتفع)
+    glBegin(GL_QUADS)
+    glVertex2f(-0.4, -0.1)
+    glVertex2f(-0.2, -0.1)
+    glVertex2f(-0.2, 0.1)
+    glVertex2f(-0.4, 0.1)
+    glEnd()
+
+    # --- 3. شبابيك القطار ---
+    glColor3f(0.9, 0.9, 1.0) # لون زجاج فاتح
+    # شباك الكابينة
+    glBegin(GL_QUADS)
+    glVertex2f(-0.35, -0.05)
+    glVertex2f(-0.25, -0.05)
+    glVertex2f(-0.25, 0.05)
+    glVertex2f(-0.35, 0.05)
+    glEnd()
+
+    # شبابيك العربة
+    for wx in [-0.75, -0.6, -0.45]:
+        glBegin(GL_QUADS)
+        glVertex2f(wx, -0.35)
+        glVertex2f(wx + 0.1, -0.35)
+        glVertex2f(wx + 0.1, -0.2)
+        glVertex2f(wx, -0.2)
+        glEnd()
+
+    # --- 4. العجلات ---
+    # عجلات العربة
+    draw_circle(-0.65, -0.6, 0.08, 0.0, 0.0, 0.0)
+    draw_circle(-0.35, -0.6, 0.08, 0.0, 0.0, 0.0)
+
+    # --- 5. المدخنة والدخان ---
+    glColor3f(0.2, 0.2, 0.2)
+    glBegin(GL_QUADS)
+    glVertex2f(-0.7, -0.1)
+    glVertex2f(-0.6, -0.1)
+    glVertex2f(-0.6, 0.05)
+    glVertex2f(-0.7, 0.05)
+    glEnd()
+    # كرات الدخان
+    draw_circle(-0.65, 0.15, 0.04, 0.5, 0.5, 0.5)
+    draw_circle(-0.6, 0.22, 0.05, 0.6, 0.6, 0.6)
+
+    glFlush()
+
+def init():
+    glClearColor(1.0, 1.0, 1.0, 1.0) # خلفية بيضاء
+    glMatrixMode(GL_PROJECTION)
+    glLoadIdentity()
+    gluOrtho2D(-1, 1, -1, 1)
+
+# تشغيل النافذة
+glutInit()
+glutInitWindowSize(800, 400)
+glutCreateWindow(b"Train on Tracks - OpenGL")
+init()
+glutDisplayFunc(display)
+glutMainLoop()
+
+
+
